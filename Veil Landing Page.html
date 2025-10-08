@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veil Security Solutions - Modern Security, Seamlessly Integrated</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display.swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0A0A0A;
+            color: #EAEAEA;
+        }
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 1)), url('https://placehold.co/1920x1080/0a0a0a/1a1a1a?text=Veil+Security');
+            background-size: cover;
+            background-position: center;
+        }
+        .text-glow {
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.1);
+        }
+        .brand-text {
+            color: #3b82f6; /* Blue-500 */
+        }
+        .btn-primary {
+            background-color: #3b82f6;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-2px);
+        }
+        .service-card {
+            background-color: rgba(26, 26, 26, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .headline-gradient {
+            background: linear-gradient(180deg, #FFFFFF 40%, #c0c0c0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .headline-split .light-part {
+            font-weight: 300; /* Lighter weight */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-black bg-opacity-80 backdrop-blur-sm border-b-2 border-gray-700" id="header">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="transition-opacity duration-300 hover:opacity-80">
+                <div class="text-2xl font-bold tracking-widest text-white text-glow">
+                    VEIL
+                    <span class="block text-xs font-normal tracking-normal opacity-70">SECURITY SOLUTIONS</span>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#services" class="text-sm hover:text-white transition-colors duration-300">Services</a>
+                <a href="#why-veil" class="text-sm hover:text-white transition-colors duration-300">Why Veil</a>
+                <a href="#contact" class="text-sm hover:text-white transition-colors duration-300">Contact</a>
+                <a href="#contact" class="text-sm font-semibold text-white bg-blue-600 px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">Get a Free Quote</a>
+            </nav>
+            <div class="md:hidden">
+                <button id="menu-btn" class="text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden fixed top-0 left-0 w-full h-full bg-black bg-opacity-95 z-40 flex flex-col items-center justify-center space-y-8">
+        <a href="#services" class="text-2xl text-white">Services</a>
+        <a href="#why-veil" class="text-2xl text-white">Why Veil</a>
+        <a href="#contact" class="text-2xl text-white">Contact</a>
+        <a href="#contact" class="text-2xl font-semibold text-white bg-blue-600 px-6 py-3 rounded-md">Get a Free Quote</a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="min-h-screen hero-bg flex items-center pt-20">
+            <div class="container mx-auto px-6 text-center">
+                <!-- OPTION 1: Gradient Text (Currently Active) -->
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight headline-gradient">
+                    Modern Security, Seamlessly Integrated.
+                </h1>
+
+                <!-- OPTION 2: Split Font Weight (Commented Out) -->
+                <!-- To try this style, comment out the H1 tag above and uncomment the one below. -->
+                <!--
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-4 text-glow leading-tight headline-split">
+                    <span class="light-part">Modern Security,</span>
+                    <span class="block">Seamlessly Integrated.</span>
+                </h1>
+                -->
+                
+                <p class="text-base md:text-lg max-w-3xl mx-auto mb-8 opacity-80">
+                    We provide advanced surveillance and detection systems for homes and businesses, designed to be powerful, not intrusive. Experience true peace of mind.
+                </p>
+                <div class="motto text-sm font-semibold tracking-widest brand-text">
+                    SECURITY, UNSEEN.
+                </div>
+                <div class="mt-10">
+                    <a href="#contact" class="btn-primary text-white font-bold py-4 px-10 rounded-lg text-lg">
+                        Request a Consultation
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20 fade-in-section">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Our Core Services</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="service-card rounded-lg p-8 text-center">
+                        <svg class="w-16 h-16 mx-auto mb-6 brand-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <h3 class="text-2xl font-semibold mb-4">Custom Camera Systems</h3>
+                        <p class="opacity-80">High-definition IP cameras and NVR setups, professionally installed for crystal-clear surveillance you can access anywhere.</p>
+                    </div>
+                    <!-- Service Card 2 -->
+                    <div class="service-card rounded-lg p-8 text-center">
+                        <svg class="w-16 h-16 mx-auto mb-6 brand-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M12 6V4m0 16v-2M12 12l-4 4m4-4l4 4m-4-4l-4-4m4 4l4-4"></path></svg>
+                        <h3 class="text-2xl font-semibold mb-4">Intrusion Detection</h3>
+                        <p class="opacity-80">Professional-grade motion sensors, door/window contacts, and glass-break detectors to secure your perimeter.</p>
+                    </div>
+                    <!-- Service Card 3 -->
+                    <div class="service-card rounded-lg p-8 text-center">
+                         <svg class="w-16 h-16 mx-auto mb-6 brand-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 11V7a4 4 0 118 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        <h3 class="text-2xl font-semibold mb-4">Access Control</h3>
+                        <p class="opacity-80">Manage who goes where and when with modern key card, fob, or biometric systems for your business.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Veil Section -->
+        <section id="why-veil" class="py-20 bg-black bg-opacity-50 fade-in-section">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8">Why Veil?</h2>
+                <div class="max-w-4xl mx-auto p-6 rounded-lg border border-gray-800 mb-12">
+                     <p class="text-sm tracking-wider opacity-60">
+                        <span class="text-xl font-semibold">V</span>ERIFIED <span class="text-xl font-semibold">E</span>LECTRONIC <span class="text-xl font-semibold">I</span>NTRUSION-DETECTION <span class="text-xl font-semibold">L</span>AYER
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                    <div>
+                        <h4 class="text-xl font-semibold mb-2 brand-text">Meticulous Installation</h4>
+                        <p class="opacity-80">We treat your property with respect. Our focus is on clean, aesthetically pleasing installations with hidden wires and discreet equipment.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold mb-2 brand-text">Professional Grade</h4>
+                        <p class="opacity-80">We use reliable, commercial-grade equipment, not consumer-level products, ensuring your system works when you need it most.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold mb-2 brand-text">Consultative Approach</h4>
+                        <p class="opacity-80">We don't sell boxes; we design solutions. We listen to your needs and create a custom security plan tailored to your property.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 fade-in-section">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Secure Your Peace of Mind</h2>
+                <div class="max-w-2xl mx-auto">
+                    <form action="#" method="POST" class="space-y-6">
+                        <div>
+                            <label for="name" class="sr-only">Full Name</label>
+                            <input type="text" name="name" id="name" autocomplete="name" required class="w-full bg-gray-900 border border-gray-700 rounded-md py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Full Name">
+                        </div>
+                        <div>
+                            <label for="email" class="sr-only">Email</label>
+                            <input type="email" name="email" id="email" autocomplete="email" required class="w-full bg-gray-900 border border-gray-700 rounded-md py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Email Address">
+                        </div>
+                        <div>
+                            <label for="phone" class="sr-only">Phone Number</label>
+                            <input type="tel" name="phone" id="phone" autocomplete="tel" class="w-full bg-gray-900 border border-gray-700 rounded-md py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Phone Number (Optional)">
+                        </div>
+                        <div>
+                            <label for="message" class="sr-only">Message</label>
+                            <textarea name="message" id="message" rows="4" required class="w-full bg-gray-900 border border-gray-700 rounded-md py-3 px-4 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Tell us about your security needs..."></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn-primary text-white font-bold py-3 px-12 rounded-lg text-lg">
+                                Send Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-gray-900">
+        <div class="container mx-auto px-6 text-center text-gray-500">
+            <p>&copy; <span id="year"></span> Veil Security Solutions, LLC. All Rights Reserved.</p>
+            <p class="text-sm mt-2">Licensed & Insured</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Animate sections on scroll
+        const sections = document.querySelectorAll('.fade-in-section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
+

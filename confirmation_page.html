@@ -7,53 +7,45 @@
     <!-- Load Tailwind CSS for modern styling and responsiveness -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Custom font import for aesthetics */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        /* Custom font import for aesthetics - Matches index.html */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Montserrat', sans-serif;
             min-height: 100vh;
         }
         /* Dark background color for the overall page */
         .gradient-bg {
-            /* Using a very dark gray close to black for the background */
-            background-color: #111827;
+            background-color: #0A0A0A; /* Matches index.html background */
         }
     </style>
 </head>
 <body class="gradient-bg flex items-center justify-center p-4">
 
-    <!-- Card background changed to a lighter dark gray for contrast -->
-    <div id="confirmation-card" class="bg-gray-800 p-8 md:p-12 shadow-2xl rounded-xl max-w-xl w-full transform transition duration-500 hover:scale-[1.01]">
+    <!-- Card background matches the service cards on index.html -->
+    <div id="confirmation-card" class="bg-gray-800 p-8 md:p-12 shadow-2xl rounded-xl max-w-xl w-full transform transition duration-500">
         <!-- Header Section -->
         <div class="text-center mb-8">
-            <!-- Icon changed to blue-500 -->
+            <!-- Icon changed to blue-500, matching brand color -->
             <svg class="w-16 h-16 text-blue-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
-            <!-- Text color changed to white -->
-            <h1 class="text-3xl font-extrabold text-white">Submission Received!</h1>
-            <!-- Subtext changed to light gray -->
-            <p class="text-lg text-gray-300 mt-2">Thank you for reaching out.</p>
+            <h1 class="text-3xl font-extrabold text-white">Request Received!</h1>
+            <p class="text-lg text-gray-400 mt-2">Thank you for reaching out to Veil Security.</p>
         </div>
 
         <!-- Dynamic Content Section -->
-        <!-- Box background changed to dark gray, border color changed to blue accent -->
-        <div class="bg-gray-700 p-6 rounded-lg border-l-4 border-blue-500">
-            <!-- Title text changed to a vibrant blue -->
-            <h2 class="text-xl font-semibold text-blue-500 mb-4">Your Details:</h2>
+        <div class="bg-gray-900 p-6 rounded-lg border-l-4 border-blue-500">
+            <h2 class="text-xl font-semibold text-blue-500 mb-4">Summary of Details:</h2>
             <!-- This is where the parsed form data will be injected -->
-            <div id="data-display" class="space-y-3 text-gray-200">
-                <!-- Data labels and values updated for dark mode contrast -->
-                <p id="name-output"><span class="font-medium text-white">Name:</span> <span class="text-gray-300 italic">Loading...</span></p>
-                <p id="email-output"><span class="font-medium text-white">Email:</span> <span class="text-gray-300 italic">Loading...</span></p>
-                <!-- New element for Phone -->
-                <p id="phone-output"><span class="font-medium text-white">Phone:</span> <span class="text-gray-300 italic">Loading...</span></p>
+            <div id="data-display" class="space-y-3 text-gray-300">
+                <p id="name-output"><span class="font-medium text-white">Name:</span> <span class="text-gray-400 italic">...</span></p>
+                <p id="email-output"><span class="font-medium text-white">Email:</span> <span class="text-gray-400 italic">...</span></p>
+                <p id="phone-output"><span class="font-medium text-white">Phone:</span> <span class="text-gray-400 italic">...</span></p>
 
-                <!-- New section for Message/Subject -->
-                <div id="message-container" class="pt-4 mt-4 border-t border-gray-600">
+                <div id="message-container" class="pt-4 mt-4 border-t border-gray-700">
                     <p class="font-medium text-white mb-2">Your Message:</p>
-                    <div id="message-output" class="p-3 bg-gray-600 rounded-md text-sm italic text-gray-300 whitespace-pre-wrap">
-                        Loading message...
+                    <div id="message-output" class="p-3 bg-gray-800 rounded-md text-sm italic text-gray-400 whitespace-pre-wrap">
+                        ...
                     </div>
                 </div>
             </div>
@@ -61,19 +53,18 @@
 
         <!-- Footer/Action Section -->
         <div class="text-center mt-8">
-            <!-- Button changed to vibrant blue to match the theme -->
-            <a href="#" id="home-link" class="inline-block px-6 py-3 bg-blue-500 text-gray-900 font-semibold rounded-lg shadow-md hover:bg-blue-600 transition duration-300">
-                Go back to the Landing Page
+            <!-- Button matches the primary button on index.html -->
+            <a href="/" id="home-link" class="inline-block px-6 py-3 bg-blue-500 text-gray-900 font-bold rounded-lg shadow-md hover:bg-blue-600 transition duration-300">
+                Return to Landing Page
             </a>
-            <p class="text-sm text-gray-400 mt-4">We will be in touch shortly.</p>
+            <p class="text-sm text-gray-500 mt-4">We will analyze your needs and be in touch shortly.</p>
         </div>
     </div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Get the query string from the current URL (e.g., ?name=John&email=...)
+            // Get the query string from the current URL
             const queryString = window.location.search;
-            // Use URLSearchParams to easily parse the key/value pairs
             const params = new URLSearchParams(queryString);
 
             const nameOutput = document.getElementById('name-output');
@@ -83,32 +74,32 @@
 
             // Helper function to decode and format the output
             const formatOutput = (key, value) => {
+                // Decode the value that was encoded in landing_page_script.js
                 const displayValue = decodeURIComponent(value || 'N/A');
-                return `<span class="font-medium text-white">${key}:</span> <span class="text-gray-300">${displayValue}</span>`;
+                const textClasses = displayValue === 'N/A' ? 'italic text-gray-500' : 'text-gray-300';
+                return `<span class="font-medium text-white">${key}:</span> <span class="${textClasses}">${displayValue}</span>`;
             };
 
-            // --- 1. Handle Known Parameters (Name, Email, Phone, Message) ---
+            // Retrieve and display data
             const name = params.get('name');
             const email = params.get('email');
             const phone = params.get('phone');
             const message = params.get('message');
 
-            // Update the display for individual fields
             nameOutput.innerHTML = formatOutput('Name', name);
             emailOutput.innerHTML = formatOutput('Email', email);
             phoneOutput.innerHTML = formatOutput('Phone', phone);
             
+            // Handle message display separately for the multiline text area
             if (message) {
-                messageOutput.textContent = decodeURIComponent(message).trim() || "No message provided.";
+                const decodedMessage = decodeURIComponent(message).trim();
+                messageOutput.textContent = decodedMessage || "No message provided.";
             } else {
                 messageOutput.textContent = "No message provided.";
             }
             
-
-            // --- 2. Set Home Link (Assuming the landing page is index.html) ---
+            // Ensure the return link works
             document.getElementById('home-link').href = '/'; 
-
-            console.log("Form data parsed successfully.");
         });
     </script>
 </body>
